@@ -2,7 +2,6 @@ package com.example.fit_gods_springboot.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -10,7 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
-//Anotaciones de lombok
+
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
@@ -27,9 +26,9 @@ public class Progress {
 
     private LocalDate date;
     private Double weight;
+    private Double goalWeight;
     private String notes;
 
-    // Se especifica la relacion many to one
     @ManyToOne(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinColumn(name = "idUser", nullable = false)
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})

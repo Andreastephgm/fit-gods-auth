@@ -20,12 +20,11 @@ public class ProgressController {
 
     @PostMapping("/new")
     public ResponseEntity<Progress> save(@RequestBody Progress progress) {
-        if(progress.getUser() == null){
-            throw new IllegalArgumentException("El progreso debe estar asociada a un usuario válido con su ID.");
-        } else{
-            Progress newProgress = progressService.save(progress);
-            return ResponseEntity.status(HttpStatus.CREATED).body(newProgress);
+        if (progress.getUser() == null || progress.getUser().getId() == null) {
+            throw new IllegalArgumentException("El progreso debe estar asociado a un usuario válido con su ID.");
         }
+        Progress newProgress = progressService.save(progress);
+        return ResponseEntity.status(HttpStatus.CREATED).body(newProgress);
     }
 
     @GetMapping("/all")
@@ -45,18 +44,28 @@ public class ProgressController {
         return ResponseEntity.ok(progressList);
     }
 
-    // Endpoint PUT para solucionar el "Method 'PUT' is not supported"
     @PutMapping("/update/{id}")
     public ResponseEntity<Progress> update(@PathVariable Long id, @RequestBody Progress progressDetails) {
         Progress existingProgress = progressService.findById(id);
-        existingProgress.setWeight(progressDetails.getWeight());
-        existingProgress.setDate(progressDetails.getDate());
-        existingProgress.setNotes(progressDetails.getNotes());
+
+        if (progressDetails.getWeight() != null) {
+            existingProgress.setWeight(progressDetails.getWeight());
+        }
+        if (progressDetails.getDate() != null) {
+            existingProgress.setDate(progressDetails.getDate());
+        }
+        if (progressDetails.getNotes() != null) {
+            existingProgress.setNotes(progressDetails.getNotes());
+        }
+        if (progressDetails.getGoalWeight() != null) {
+            existingProgress.setGoalWeight(progressDetails.getGoalWeight());
+        }
+        if (progressDetails.getUser() != null && progressDetails.getUser().getId() != null) {
+            existingProgress.setUser(progressDetails.getUser());
+        }
 
         Progress progressSave = progressService.save(existingProgress);
-
         return ResponseEntity.ok(progressSave);
-
     }
 
     @DeleteMapping("/{id}")
