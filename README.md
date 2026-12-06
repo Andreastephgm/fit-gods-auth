@@ -1,12 +1,12 @@
 # Fit Gods — Backend API
 
-API REST desarrollada con **Java 17** y **Spring Boot** para la autenticación de usuarios y la gestión de rutinas, ejercicios y progreso físico de la aplicación **Fit Gods**, persistida en **MySQL**.
+API REST desarrollada con **Java 25** y **Spring Boot** para la autenticación de usuarios y la gestión de rutinas, ejercicios y progreso físico de la aplicación **Fit Gods**, persistida en **MySQL**.
 
 ---
 
 ## Stack tecnológico
 
-- **Lenguaje:** Java 17
+- **Lenguaje:** Java 25
 - **Framework:** Spring Boot (Spring Web, Spring Data JPA, Spring Security, JWT)
 - **Base de datos:** MySQL
 - **Build tool:** Maven (`./mvnw` / `mvn`)
